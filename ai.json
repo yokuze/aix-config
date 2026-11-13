@@ -16,6 +16,9 @@
       "mobile-game-patterns": {
          "path": "./skills/mobile-game-patterns/"
       },
+      "perf-audit": {
+         "path": "./skills/perf-audit/"
+      },
       "modern-web-guidance": {
          "git": "https://github.com/GoogleChrome/modern-web-guidance",
          "ref": "main",
