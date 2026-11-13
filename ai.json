@@ -19,6 +19,12 @@
       "perf-audit": {
          "path": "./skills/perf-audit/"
       },
+      "front-end-performance": {
+         "path": "./skills/front-end-performance/"
+      },
+      "tauri-performance": {
+         "path": "./skills/tauri-performance/"
+      },
       "modern-web-guidance": {
          "git": "https://github.com/GoogleChrome/modern-web-guidance",
          "ref": "main",
@@ -64,6 +70,7 @@
    "rules": {
       "general": "./rules/general.md",
       "front-end": "./rules/front-end.md",
+      "front-end-performance": "./rules/front-end-performance.md",
       "css-scss": "./rules/css-scss.md",
       "do-not": "./rules/do-not.md",
       "git": "./rules/git.md",
