@@ -1,5 +1,4 @@
 {
-   "$schema": "https://x.a1st.dev/schemas/v1/ai.json",
    "skills": {
       "new-repo-setup": {
          "path": "./skills/new-repo-setup/"
@@ -41,12 +40,6 @@
          "command": "npx",
          "args": [
             "@hypothesi/tauri-mcp-server"
-         ]
-      },
-      "playwright": {
-         "command": "npx",
-         "args": [
-            "@playwright/mcp"
          ]
       },
       "fallow": {
