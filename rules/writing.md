@@ -2,8 +2,8 @@
 description: "Write clear, specific prose that sounds human. Avoid patterns common to AI writing."
 ---
 
-If you do not already have the Plain English output style in your context, read this file:
-@../output-styles/plain-english.md
+If the Plain English output style is not already in your context, read
+`../output-styles/plain-english.md` (relative to this file) before you write prose.
 
 <!-- vale plain-english.vague = NO -->
 Avoid metaphors, figures of speech, and vague words like "carries", "holds" or "names".
