@@ -60,7 +60,7 @@ For Tauri projects, see Tauri's error handling suggestion.
 ```toml
 # rust-toolchain.toml
 [toolchain]
-channel = "1.88.0"
+channel = "1.89.0"
 components = [
    "rustfmt",
    "clippy"
