@@ -3,60 +3,30 @@ paths:
   - "**/*.vue"
 ---
 
-Assume Vue 3.5+ with the Composition API and Single-File Components (SFCs) unless
-`package.json` indicates otherwise.
+Assume Vue 3.5+ with the Composition API and SFCs unless `package.json` indicates
+otherwise.
 
-* ABSOLUTELY DO NOT use with unsanitized inputs `v-html` in Vue templates
+* ABSOLUTELY DO NOT use `v-html` with unsanitized input
 
-## SFC Structure
+## SFC structure
 
-Follow this block order:
+Block order:
 
    1. `<template>`
-   2. `<script lang="ts">` — type/interface exports and constants (no `setup`)
-   3. `<script setup lang="ts">` — component logic
-   4. `<style lang="scss">` — global (non-scoped) CSS variables for theme support
-   5. `<style lang="scss" scoped>` — scoped component styles
-
-The dual `<script>` block pattern ensures TypeScript interfaces and exported constants are
-available to consumers without requiring `<script setup>`.
-
-```vue
-<template>
-   <div class="myComponent">
-      <slot />
-   </div>
-</template>
-
-<script lang="ts">
-export interface MyComponentProps {
-   label: string;
-}
-</script>
-
-<script setup lang="ts">
-const props = defineProps<MyComponentProps>();
-</script>
-
-<style lang="scss">
-/* theme variables (non-scoped so theme switching works globally) */
-</style>
-
-<style lang="scss" scoped>
-/* component styles */
-</style>
-```
-
-Usage:
+   2. `<script lang="ts">`: export every public interface, type alias, and constant here,
+      because `<script setup>` cannot export them to consumers
+   3. `<script setup lang="ts">`: component logic
+   4. `<style lang="scss">`: theme CSS variables, non-scoped so theme switching works
+      globally
+   5. `<style lang="scss" scoped>`: component styles
 
 ```ts
-import { MyComponentProps }, MyComponent from './MyComponent.vue';
+import MyComponent, { type MyComponentProps } from './MyComponent.vue';
 ```
 
 ## Props
 
-Define a TypeScript interface in the non-setup `<script>` block and reference it with
-`defineProps<T>()`:
+Export the props interface from the non-setup `<script>`. Pass it to `defineProps<T>()`:
 
 ```vue
 <script lang="ts">
@@ -74,10 +44,8 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 </script>
 ```
 
-### Discriminated union props
-
-When a component has mutually-exclusive prop combinations, define separate interfaces and
-combine them with a union type. Use `never` to exclude invalid combinations:
+For mutually exclusive props, export a union of interfaces. Use `never` to exclude invalid
+combinations:
 
 ```ts
 export interface IconOnlyButtonProps extends BaseButtonProps {
@@ -95,23 +63,15 @@ export interface LabelOnlyButtonProps extends BaseButtonProps {
 export type ButtonProps = IconOnlyButtonProps | LabelOnlyButtonProps;
 ```
 
-### `defineModel`
-
-For v-model bindings, use `defineModel`
+Use `defineModel` for v-model bindings, then bind it with `v-model="modelValue"`:
 
 ```ts
 const modelValue = defineModel<boolean>({ default: false });
 ```
 
-In the template:
-
-```vue
-<SwitchRoot v-model="modelValue" />
-```
-
 ## Emits
 
-Unlike props and slots interfaces, emits may be defined inline:
+Unlike props and slots, emits may be typed inline:
 
 ```ts
 defineEmits<{
@@ -122,41 +82,24 @@ defineEmits<{
 
 ## Slots
 
-Define slot types in the non-setup `<script>` block and register them with `defineSlots`:
+Export the slots interface from the non-setup `<script>`. Pass it to `defineSlots<T>()`:
 
-```vue
-<script lang="ts">
+```ts
 export interface CardSlots {
    default?: never;
    actions?: () => unknown;
-   title?: (props: { title: string; className: string }) => unknown;
+   title?: (props: { title: string; className: string; id: string }) => unknown;
 }
-</script>
-
-<script setup lang="ts">
-defineSlots<CardSlots>();
-</script>
 ```
 
-Pass CSS classes and internal state to slot consumers via `v-bind`:
+Pass CSS classes and internal state to slot content with `v-bind`. Render a wrapper
+element only when its slot is filled, with `$slots` or `useSlots()`:
 
 ```vue
-<slot v-bind="{ cssClasses: buttonCSSClasses }">
-   <!-- default content -->
-</slot>
-
 <slot name="title" v-bind="{ title, className: cardCSSClasses.cardTitle, id: titleID }">
    <h3 :id="titleID" :class="cardCSSClasses.cardTitle">{{ title }}</h3>
 </slot>
-```
 
-Use `useSlots()` or `$slots` to conditionally render wrapper elements:
-
-```ts
-const slots = useSlots();
-```
-
-```vue
 <div v-if="$slots.actions" class="card-actions">
    <slot name="actions" />
 </div>
@@ -165,107 +108,76 @@ const slots = useSlots();
 ## VueUse
 
 Use `@vueuse/core` (and `@vueuse/components` if installed) instead of raw browser APIs.
-VueUse composables handle lifecycle cleanup automatically and are SSR-safe.
+Its composables clean up on unmount and are SSR-safe.
 
-| Instead of | Use |
-| --- | --- |
-| `addEventListener` / `removeEventListener` | `useEventListener()` |
-| `setTimeout` / `clearTimeout` | `useTimeoutFn()` |
-| `setInterval` / `clearInterval` | `useIntervalFn()` |
-| `new ResizeObserver()` | `useResizeObserver()` |
-| `new IntersectionObserver()` | `useIntersectionObserver()` |
-| `window.matchMedia()` | `useMediaQuery()` |
-| Manual scroll position tracking | `useScroll()` |
-| `lodash.debounce` / hand-rolled debounce | `useDebounceFn()` |
-| `getComputedStyle` / manual CSS var reads | `useCssVar()` |
+* `addEventListener` / `removeEventListener`: `useEventListener()`
+* `setTimeout` / `clearTimeout`: `useTimeoutFn()`
+* `setInterval` / `clearInterval`: `useIntervalFn()`
+* `new ResizeObserver()`: `useResizeObserver()`
+* `new IntersectionObserver()`: `useIntersectionObserver()`
+* `window.matchMedia()`: `useMediaQuery()`
+* Manual scroll position tracking: `useScroll()`
+* `lodash.debounce` / hand-rolled debounce: `useDebounceFn()`
+* `getComputedStyle` / manual CSS variable reads: `useCssVar()`
+* Also common: `onClickOutside()`, `useElementSize()`, `useFocusTrap()`, `useVModel()`
 
-Other commonly used composables: `onClickOutside()`, `useElementSize()`, `useFocusTrap()`,
-`useVModel()`.
-
-## Template Refs
-
-Use `useTemplateRef` (Vue 3.5+):
+## Template refs
 
 ```ts
 const thumbnail = useTemplateRef<typeof Thumbnail>('thumbnail');
 ```
 
-## Component Composition
+## Component composition
 
-Use `<component :is="...">` to switch between element types based on props:
-
-```ts
-const elementType = computed(() => {
-   return props.href ? 'a' : 'button';
-});
-```
+Use `<component :is>` to choose the element type from props:
 
 ```vue
-<component :is="elementType" v-bind="attrs">
+<component :is="props.href ? 'a' : 'button'" v-bind="attrs">
    <slot />
 </component>
 ```
 
-If using a headless component library (e.g. Reka UI, Radix Vue), consider its
-`<Primitive>` component for root-level elements — it provides `asChild` for composability
-without extra wrapper elements in the DOM.
+With a headless component library (e.g. Reka UI, Radix Vue), consider its `<Primitive>`
+component for root elements. Its `asChild` prop composes without an extra wrapper element.
 
-### `inheritAttrs`
-
-When a component needs manual control over where `$attrs` are applied, disable automatic
-attribute inheritance and spread attrs explicitly:
-
-```ts
-defineOptions({ inheritAttrs: false });
-```
+To control which element receives `$attrs`, call `defineOptions({ inheritAttrs: false })`
+and bind them yourself:
 
 ```vue
-<template>
-   <div>
-      <button v-bind="{ ...$attrs, onClick: undefined }" />
-   </div>
-</template>
+<div>
+   <button v-bind="{ ...$attrs, onClick: undefined }" />
+</div>
 ```
 
-## Exports
+## Component index
 
-### Component index
-
-Every component should be exported from the component index with both a named default
-export and a wildcard re-export (for types):
+Export each component from the component index twice. The wildcard re-exports its types:
 
 ```ts
 export * from './Button.vue';
 export { default as Button } from './Button.vue';
 ```
 
-### Type exports
-
-Export all public interfaces, type aliases, and constants from the non-setup `<script>`
-block so consumers can import them alongside the component.
-
 ## Accessibility
 
-* All interactive components must have appropriate ARIA attributes (`role`, `aria-label`,
-   `aria-pressed`, `aria-disabled`, `tabindex`, etc.)
-* Icon-only buttons require an `ariaLabel` prop (enforce at type level with discriminated
-   unions)
-* Use `<label for>` associations for form controls, or `aria-labelledby` when the label
-   lives outside the component
-* Screen-reader-only content uses a `.sr-only` utility class
-* Support keyboard interaction (`@keydown.enter`, `@keydown.space`) alongside click
-   handlers
+* Give interactive components the appropriate ARIA attributes (`role`, `aria-label`,
+  `aria-pressed`, `aria-disabled`, `tabindex`, etc.)
+* Icon-only buttons require an `ariaLabel` prop. Enforce it with discriminated union props
+* Label form controls with `<label for>`, or with `aria-labelledby` when the label is
+  outside the component
+* Use the `.sr-only` utility class for screen-reader-only content
+* Pair click handlers with keyboard handlers (`@keydown.enter`, `@keydown.space`)
 
-## Server-Side Rendering (SSR)
+## Server-side rendering (SSR)
 
-If the component library must render in both browser and Node.js environments:
+If the component library must render in both the browser and Node.js:
 
 * Do not access `window`, `document`, `navigator`, or other browser globals at the top
-   level of `<script setup>`. Access them inside `onMounted` or after a
-   `typeof window !== 'undefined'` check
-* Prefer VueUse composables (SSR-safe by default)
-* All custom directives must implement the `getSSRProps` hook so Vue's SSR renderer can
-   produce correct attributes without mounting the directive in a DOM:
+  level of `<script setup>`. Access them in `onMounted` or after a
+  `typeof window !== 'undefined'` check
+* Prefer VueUse composables
+* Every custom directive must implement `getSSRProps`, so the SSR renderer can output its
+  attributes without a DOM:
 
 ```ts
 export const vMyDirective = {
@@ -278,13 +190,13 @@ export const vMyDirective = {
 } satisfies ObjectDirective;
 ```
 
-## Template Format
+## Template format
 
 ```vue
 <ComponentName :prop-1="value" :prop-2="value" :long-prop-name="value" @event="handler">
 </ComponentName>
 ```
 
-## Browser Support
+## Browser support
 
-* Run `npx -y browserslist` to see the supported browser list if it's not documented
+Run `npx -y browserslist` to list the supported browsers if they are not documented.
