@@ -30,6 +30,19 @@ descendants.
 * When you replace a selector, keep its specificity, and check every document that loads
   the stylesheet.
 
+## Layout
+
+* Do not read a layout property (`offsetWidth`, `scrollTop`, `getBoundingClientRect()`,
+  `getComputedStyle()`, `innerText`, `focus()`) between DOM writes. Do all reads first,
+  then all writes, and put the writes in `requestAnimationFrame`.
+* Do not measure the DOM in a scroll or resize handler, in a Vue `watch` or `onUpdated`
+  that then writes, or once for each row of a list. Use `ResizeObserver` and
+  `IntersectionObserver`, or CSS with no JavaScript.
+* Animate `transform` and `opacity` only.
+* Mark scroll and touch listeners `{ passive: true }`, and throttle them to one run per
+  frame.
+* The skill's `references/layout-thrashing.md` lists more causes and fixes.
+
 ## Many elements
 
 * Ask first whether the page can have fewer elements.

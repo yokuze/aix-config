@@ -1,6 +1,6 @@
 ---
 name: front-end-performance
-description: Find and fix the cause of a slow web page or web view (slow open, slow tap, dropped frames, work while idle) and prove that the fix changes no behavior. Covers style recalculation, large DOMs, repeated data reads, and third-party code. Use when a page is slow, or before changing a class, attribute, or custom property on an element with thousands of descendants.
+description: Find and fix the cause of a slow web page or web view (slow open, slow tap, dropped frames, work while idle) and prove that the fix changes no behavior. Covers style recalculation, layout thrashing, large DOMs, repeated data reads, and third-party code. Use when a page is slow, or before changing a class, attribute, or custom property on an element with thousands of descendants.
 ---
 
 # Front-end performance
@@ -31,6 +31,7 @@ Do not write a fix before step 3 gives one cause with a measurement.
 | --- | --- | --- |
 | Each tap or class toggle costs the same large time | One change restyles a whole subtree | [style recalculation](references/style-recalculation.md) |
 | A drag or scroll drops frames | A custom property or inline style written on each frame on an ancestor | [style recalculation](references/style-recalculation.md) |
+| A script reads layout between DOM writes, or a trace shows "Forced reflow" | Layout thrashing | [layout thrashing](references/layout-thrashing.md) |
 | Open time grows with page size | Work for each element | [large DOMs](references/large-dom.md) |
 | The main thread works while nothing moves | A frame loop in a library, or a hidden view that still updates | "Third-party code" below |
 | A view waits before it renders | Repeated reads, reads in sequence, or a read of more than the view shows | [data reads](references/data-reads.md) |
