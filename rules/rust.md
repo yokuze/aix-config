@@ -5,15 +5,11 @@ paths:
   - "**/rustfmt.toml"
 ---
 
-Standard Rust version and edition:
+Standard Rust version: **`1.89.0`**. Edition: **`2024`**.
 
-   * Version: **`1.89.0`**
-   * Edition: **`2024`**
+## Code standards
 
-## Code Standards
-
-Follow the Rust community's default linting and formatting standards as defined by
-`clippy` and `rustfmt`, with these exceptions:
+Follow the default `clippy` and `rustfmt` standards, with these exceptions:
 
 ```toml
 # rustfmt.toml
@@ -25,62 +21,45 @@ use_field_init_shorthand = true
 use_try_shorthand = true
 ```
 
-## Error Handling
-
-Use `thiserror` crate to define error types. If there are only a few error types, or
-you do not need serializable errors, you may define an error enum without using
-`thiserror`.
-
-For Tauri projects, see Tauri's error handling suggestion.
+* Define error types with the `thiserror` crate. A plain error enum is acceptable when
+  there are only a few error types, or the errors do not need to be serializable. For
+  Tauri projects, see Tauri's error handling suggestion
+* Pin dependencies to exact semver versions. No caret, tilde, wildcard, or comparison
+  requirements. For `git` dependencies, specify a tag or hash, not a branch
+* Do not introduce new dependencies not used in other Silvermine projects without
+  consulting the team
+* Do not write documentation tests. **Always set code examples in doc blocks to
+  `no_run`** to prevent `cargo test` from executing them
 
 ## Documentation
 
-* All Rust libraries/crates should have well-structured documentation available via `cargo
-  doc --open`
+* Every library crate has well-structured documentation available via `cargo doc --open`.
+  The home page of the generated docs explains the crate's purpose and usage
 * Follow the Rust documentation guidelines:
    * https://doc.rust-lang.org/rust-by-example/meta/doc.html
    * https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html
-* Ensure the home page of generated docs explains the crate's purpose and usage
 * Do not inline README.md into crate docs if it contains developer-only instructions. Use
   module-level `//!` comments or a separate `DEVELOPERS.md` instead
 * For applications: add doc blocks to commonly-used modules, structs, enums, and functions
-* **Always set code examples in doc blocks to `no_run`** to prevent `cargo test` from
-  executing them
 
-## Project Configuration Checklist
+## Project configuration checklist
 
-* `rust-toolchain.toml` file in the root
-* `.cargo/config.toml` file with lint and fix aliases
-* `Cargo.toml` with the standard edition and rust-version
 * `rustfmt.toml` with the settings above
+* `Cargo.toml` with `[package]` `name`, `description`, `version` (semver, start at
+  `0.1.0`), the standard `edition`, and a `rust-version` that matches
+  `rust-toolchain.toml`
 * Up-to-date README with linting and fixing instructions
-
-### Toolchain Configuration
+* `rust-toolchain.toml` in the root:
 
 ```toml
-# rust-toolchain.toml
 [toolchain]
 channel = "1.89.0"
-components = [
-   "rustfmt",
-   "clippy"
-]
+components = ["rustfmt", "clippy"]
 ```
 
-### Linting Commands
-
-```sh
-# Check
-cargo clippy --all-targets --all-features -- -D warnings && cargo fmt -- --check
-
-# Fix
-cargo clippy --all-targets --all-features --fix && cargo fmt
-```
-
-### Cargo Linting Aliases
+* `.cargo/config.toml` with lint and fix aliases:
 
 ```toml
-# .cargo/config.toml
 [alias]
 lint-clippy = "clippy --all-targets --all-features -- -D warnings"
 fix-clippy = "clippy --fix"
@@ -88,7 +67,7 @@ lint-fmt = "fmt -- --check"
 fix-fmt = "fmt"
 ```
 
-For projects with JavaScript/TypeScript, add `rust:lint` to `npm run standards`:
+* For projects with JavaScript/TypeScript, `rust:lint` in `npm run standards`:
 
 ```json
 {
@@ -99,23 +78,3 @@ For projects with JavaScript/TypeScript, add `rust:lint` to `npm run standards`:
    }
 }
 ```
-
-### Cargo.toml Requirements
-
-* `[package] name`, `description`, `version` (semver, start at `0.1.0`)
-* `[package] edition` — use the standard edition
-* `[package] rust-version` — match `rust-toolchain.toml`
-
-### Dependencies
-
-* Always pin to exact semver versions. No caret, tilde, wildcard, or comparison
- requirements
-* When using `git` dependencies, specify a tag or hash, not a branch
-* Do not introduce new dependencies not used in other Silvermine projects without
- consulting the team
-
-## Tests
-
-* Unit tests in the same file as the code
-* Integration tests in a `tests` folder sibling to `src`
-* Do not write documentation tests. Always annotate code in doc blocks with `no_run`
