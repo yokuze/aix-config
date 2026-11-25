@@ -1,5 +1,5 @@
 ---
-description: You are generating a **software implementation plan** that will be used by an LLM to generate code.
+description: Write a software implementation plan as a markdown file that an LLM will use to generate code
 auto_execution_mode: 1
 ---
 
@@ -84,7 +84,7 @@ One short paragraph summarizing the goal and outcome.
 | [ ] | T-03 | Implement service endpoints | H | T-02 | All endpoints pass tests |
 | [ ] | T-04 | Write unit & integration tests | H | T-03 | ≥90% lines, critical paths covered |
 | [ ] | T-05 | Observability & alerts | M | T-03 | Metrics, logs, SLOs defined |
-| [ ] | T-06 | Security review & threat model | Erin | M | T-02 | STRIDE walkthrough, issues filed |
+| [ ] | T-06 | Security review & threat model | M | T-02 | STRIDE walkthrough, issues filed |
 
 > Optional additional states you may use: `[~]` In Progress, `[?]` Blocked (state reason
 > in Task Details).
@@ -113,8 +113,8 @@ One short paragraph summarizing the goal and outcome.
 Concisely explain what new files, objects, and functions need to exist. Document their
 purpose. For files, include the relative path to the file being added or modified.
 
-Use the context-7 MCP or search online for the most up-to-date documentation on the exact
-version of relevant libraries, frameworks, etc. used here.
+Search online for the most up-to-date documentation on the exact version of relevant
+libraries, frameworks, etc. used here.
 
 ## 10) Tests
 
