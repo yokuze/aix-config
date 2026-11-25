@@ -70,7 +70,8 @@
       "libraries": "./rules/libraries.md",
       "markdown": "./rules/markdown.md",
       "sql": "./rules/sql.md",
-      "swift": "./rules/swift.md"
+      "swift": "./rules/swift.md",
+      "mobile": "./rules/mobile.md"
    },
    "prompts": {
       "plan": "./prompts/plan.md",
