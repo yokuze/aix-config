@@ -3,34 +3,12 @@ paths:
   - "**/*.sql"
 ---
 
-* Readability and clarity through vertical alignment
-* Explicit column names (never `SELECT *`)
-* Consistent formatting and indentation
-
-## Formatting Rules
+## Formatting
 
 * **Vertically align** sibling elements of queries
-* **Indent** new lines in statements
 * **Start new lines with commas** when splitting comma-delimited text
 * **Break lines at keywords** (JOIN, WHERE, AND, OR)
 * **Terminate statements** with semicolon on new line
-
-```sql
-SELECT u.userID
-     , u.firstName
-     , u.lastName
-     , p.profileImageUrl
-  FROM Users u
-  JOIN UserProfiles p
-    ON u.userID = p.userID
- WHERE u.isActive = 1
-   AND u.createdDate >= '2023-01-01'
-ORDER BY u.lastName
-        , u.firstName
-;
-```
-
-### Alignment Pattern Quick Reference
 
 ```sql
 SELECT column1          -- SELECT keyword left-aligned
@@ -56,44 +34,20 @@ ORDER BY column1        -- ORDER BY aligned with FROM/JOIN/WHERE
 * **Aliases**: Short but clear; one/two letters for simple cases (e.g., `u`, `p`),
   descriptive abbreviations for complex queries
 
-## Query Structure
+## Queries
 
-### SELECT Statements
-
-* List columns in logical order: IDs first, descriptive fields, then dates
-* Use explicit column names (never `SELECT *`)
-* Group related columns together
-
-### JOIN Clauses
-
+* Use explicit column names (never `SELECT *`), in this order: IDs first, descriptive
+  fields, then dates
 * Use explicit JOIN syntax (INNER JOIN, LEFT JOIN, etc.)
-* Align ON conditions with JOIN keyword
-* Use parentheses for complex join conditions
-
-### WHERE Clauses
-
-* Each condition on its own line for complex queries
-* Use parentheses to clarify order of operations
-* Group related conditions together
-
-## Performance Guidelines
-
-### Query Optimization
-
+* Put each condition of a complex WHERE clause on its own line. Use parentheses to
+  clarify order of operations
 * Use **EXISTS** instead of IN for subqueries checking existence
-* Limit result sets with appropriate WHERE conditions
-* Use LIMIT when only a subset is needed
+* Break complex queries into views or CTEs when appropriate
 * Use `EXPLAIN QUERY PLAN` to verify index usage
 
 ## DDL
 
-### Table Creation
-
-* Define primary keys explicitly
-* Use appropriate data types
-* Include NOT NULL constraints where appropriate
-* Add meaningful default values
-* Define foreign key relationships explicitly
+Define primary keys, foreign keys, NOT NULL constraints, and default values explicitly:
 
 ```sql
 CREATE TABLE Users (
@@ -106,13 +60,3 @@ CREATE TABLE Users (
  , lastModifiedDate DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 ```
-
-## Best Practices
-
-* Use **parameterized queries** to prevent SQL injection
-* Avoid dynamic SQL with string concatenation
-* Consider NULL values in logic; use COALESCE for defaults
-* Keep queries focused on single purpose
-* Break complex queries into views or CTEs when appropriate
-* SQLite supports both ordinary and recursive CTEs
-* Comment complex business logic and non-obvious performance considerations
