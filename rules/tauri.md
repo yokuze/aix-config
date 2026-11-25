@@ -19,8 +19,8 @@ paths:
      is unavoidable
    * File path handling (use `std::path::Path`, not string manipulation)
    * Platform-specific dependencies and feature flags in `Cargo.toml`
-* When introducing or modifying FFI/unsafe code, verify that types and assumptions hold
-  across all target platforms, especially 32-bit Android ARM versus 64-bit desktop.
+* When introducing or modifying FFI/unsafe code, verify that types and assumptions are
+  valid across all target platforms, especially 32-bit Android ARM versus 64-bit desktop.
 
 ## Performance
 
