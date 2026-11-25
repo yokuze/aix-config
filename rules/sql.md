@@ -78,12 +78,6 @@ ORDER BY column1        -- ORDER BY aligned with FROM/JOIN/WHERE
 
 ## Performance Guidelines
 
-### Indexing
-
-* Create indexes for columns in WHERE and JOIN clauses
-* Create composite indexes for multi-column queries
-* Consider maintenance cost on frequently-updated tables
-
 ### Query Optimization
 
 * Use **EXISTS** instead of IN for subqueries checking existence
