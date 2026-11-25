@@ -1,13 +1,11 @@
-Refer to this when running git commands:
+Refer to these when running git commands:
 
-   * https://raw.githubusercontent.com/silvermine/silvermine-info/refs/heads/master/commit-history.md
-   * https://raw.githubusercontent.com/silvermine/standardization/refs/heads/master/commitlint.js
+* https://raw.githubusercontent.com/silvermine/silvermine-info/refs/heads/master/commit-history.md
+* https://raw.githubusercontent.com/silvermine/standardization/refs/heads/master/commitlint.js
 
-## ABSOLUTELY DO NOT
+ABSOLUTELY DO NOT `git push` without express permission
 
-* ABSOLUTELY DO NOT `git push` without express permission
-
-## Commit Message Format
+## Commit message format
 
 Commits must follow the Conventional Commits specification:
 
@@ -19,61 +17,40 @@ Commits must follow the Conventional Commits specification:
 [optional footer]
 ```
 
-## Type (Required)
+* Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`,
+  `chore`, `config`, `revert`
+* The ONLY scoped commits allowed are `sub(feat):` and `sub(fix):`, for a sub-commit of a
+  larger feature or fix
 
-   * `feat:` — New feature
-   * `fix:` — Bug fix
-   * `docs:` — Documentation changes
-   * `style:` — Code style changes (formatting, white-space, etc.)
-   * `refactor:` — Code refactoring without behavior changes
-   * `perf:` — Performance improvements
-   * `test:` — Adding or updating tests
-   * `build:` — Changes to build system or dependencies
-   * `ci:` — CI/CD configuration changes
-   * `chore:` — Maintenance tasks
-   * `config:` — Configuration changes
-   * `revert:` — Revert a previous commit
-
-# Scoped Commits
-
-These are the ONLY two kinds fo scoped commits allowed
-
-* `sub(feat):` — Sub-commit of a larger feature
-* `sub(fix):` — Sub-commit of a larger fix
-
-## Subject Line
+## Subject line
 
 * **72 characters maximum** for the full header (type + scope + subject + issue)
-* Use imperative mood ("add feature" not "added feature" or "adds feature")
-* Lowercase start (except proper nouns)
-* Do not end with a period
-* Include issue number in format `(#xxxxx)` at the end
-* If multiple issues, include additional numbers in the body/footer instead
+* Imperative mood ("add feature"), lowercase start (except proper nouns), no period at
+  the end
+* End with the issue number as `(#xxxxx)`. Put additional issue numbers in the body or
+  footer
 * Describe **what** the commit does, not what was wrong
 
 ## Body
 
-* Separate from subject with a blank line
+* Bodies are discouraged. Add one only to explain **why**, when the subject does not fully
+  explain the commit
 * **90 characters maximum** per line
-* Explain **why** — but only if the subject doesn't fully explain the commit on its own
-* Bodies are discouraged for simple commits. Only add a body when you have a reason to
-  explain why the change was made
 * Describe the outcome or behavior change, not how the code does it
 * Prefer plain language over technical jargon
 * Use markdown formatting for lists
 
 ## Footer
 
-* Blank line before footer
 * Breaking changes: start with `BREAKING CHANGE:` (case-sensitive)
 * Extra ticket references: `Closes #123`, `Fixes #456`
 
-## Commit Content
+## Commit content
 
-* Each commit is a cohesive unit of work — independently reviewable
-* No "fix review stuff" commits — squash/rebase into the original commits
-* Renames/moves in separate commits from content changes
-* Import updates can be included with file moves
+* Each commit is a cohesive unit of work that can be reviewed on its own
+* No "fix review stuff" commits. Squash/rebase into the original commits
+* Renames/moves in separate commits from content changes. Import updates can be included
+  with file moves
 
 ## Examples
 
