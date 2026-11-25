@@ -12,16 +12,21 @@ Follow these standards:
 * https://github.com/silvermine/silvermine-info/raw/refs/heads/master/coding-standards/typescript.md
 * https://raw.githubusercontent.com/silvermine/silvermine-info/refs/heads/master/coding-standards.md
 
-## Core Principles
+## Style
 
-* Prefer `const` for immutable variables
-* Group consecutive declarations in one statement; avoid separate `const` for simple,
-  related assignments
-* Use template literals when they improve readability; avoid multi-line template literals
+* Group consecutive declarations in one statement. Do not write a separate `const` for
+  each simple, related assignment:
+
+```typescript
+const a = 1,
+      b = 2,
+      c = 3;
+```
+
+* Use template literals when they improve readability
 * Use `String()` for explicit string conversion
-* Prefer `async/await` over Promise chaining
-* Always wrap comments to use the full line length
 * Code must be 140 characters or less; comments must be 91 characters or less
+* Always wrap comments to use the full line length
 
 ## ABSOLUTELY DO NOT
 
@@ -31,28 +36,8 @@ Follow these standards:
 * ABSOLUTELY DO NOT use `do-while` loops, `for-in` loops, nested ternary operators, or
   multiline template literals
 
-## Style
+## Naming conventions
 
-BAD: DO NOT DO THIS
-```typescript
-const a = 1;
-
-const b = 2;
-
-const c = 3;
-```
-
-GOOD:
-```typescript
-const a = 1,
-      b = 2,
-      c = 3;
-```
-
-## Naming Conventions
-
-* See general Silvermine coding standards
-* Avoid magic numbers and define constants
 * Use `memo` as the accumulator in reduce functions
 * Acronyms: ALL_CAPS except when first letter of camelCase property
    * Good: `id`, `assetID`, `lank`, `contentLANK`, `getAWSRole`
@@ -64,12 +49,12 @@ const a = 1,
    * No return: strong verb + noun
    * Boolean: start with "is" (e.g., `isPublished`)
 
-## Functions & Logic
+## Functions and logic
 
 * Use higher-order functions (map, filter, reduce) to simplify logic
 * Arrow function parameters must have parentheses and explicit returns (good: `(a) => {
   return value; }`, bad: `a => a.value`)
-* No implicit returns in arrow functions; no arrow functions as class properties
+* No arrow functions as class properties
 * Use arrow functions for simple cases (<3 instructions), named functions otherwise
 * Use default parameter values instead of null/undefined checks
 * Use RO-RO (Receive Object, Return Object) for passing and returning multiple parameters
@@ -80,39 +65,19 @@ const a = 1,
 
 ## Destructuring
 
-* Basic object/array destructuring: yes
-* Array destructuring with rest: yes
-* Object destructuring with rest: avoid
-* Array destructuring with ignores: use with caution
-* Renaming while destructuring: yes
-* Deep data destructuring: avoid (not readable)
+* Use: basic object/array destructuring, array destructuring with rest, renaming
+* Use with caution: array destructuring with ignores
+* Avoid: object destructuring with rest, deep data destructuring (not readable)
 
-## Types (TypeScript)
+## Types and data
 
-* Explicit types for exported variables
-* Explicit return types for functions
-* Use primitive types (`string`, `number`, `boolean`)
-* No space between variable and colon; one space between colon and type
+* Explicit types for exported variables and explicit return types for functions
 * Reuse existing type definitions (e.g., Zod-inferred types) rather than duplicating
-* Never use `as` casts to fix type narrowing issues; use proper type guards
-
-## TypeScript Features
-
-* Rest parameters: yes
-* Spread operator: yes
-* Default parameters: yes
-* Iterators and generators: use with caution
-* Parameter properties: yes (private only)
-
-## Data Handling
-
 * Avoid excessive use of primitive types; encapsulate data in composite types
-* Prefer immutability:
-   * Use `readonly` for immutable properties
-   * Use `as const` for literals that never change
-
-## Error Handling
-
+* Prefer immutability: `const`, `readonly` for immutable properties, `as const` for
+  literals that never change
+* Parameter properties: private only
+* Iterators and generators: use with caution
 * Prefer `instanceof` for error checking
 
 ## Imports
