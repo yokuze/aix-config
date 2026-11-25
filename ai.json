@@ -54,7 +54,6 @@
    },
    "rules": {
       "general": "./rules/general.md",
-      "front-end": "./rules/front-end.md",
       "front-end-performance": "./rules/front-end-performance.md",
       "css-scss": "./rules/css-scss.md",
       "do-not": "./rules/do-not.md",
