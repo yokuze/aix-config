@@ -1,4 +1,4 @@
-* ALWAYS be very careful to only write test that are absolutely necessary and  
+* ALWAYS be very careful to only write tests that are absolutely necessary and
   that provably test a practical scenario. Do not over-specify or write too
   many tests.
 * Prefer practical e2e tests over unit tests. Use unit tests for critical
