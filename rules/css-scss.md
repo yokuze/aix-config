@@ -2,6 +2,7 @@
 paths:
   - "**/*.css"
   - "**/*.scss"
+  - "**/*.vue"
 ---
 
 * Always use SCSS, not CSS
