@@ -1,4 +1,5 @@
 {
+   "extends": "github:hypothesi/a11ied/packages/skills#master",
    "skills": {
       "new-repo-setup": {
          "path": "./skills/new-repo-setup/"
