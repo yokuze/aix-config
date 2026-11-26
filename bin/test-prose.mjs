@@ -33,6 +33,7 @@ import {
    lintText,
    proseIn,
    punctuationProblems,
+   refreshSyncedStyles,
    syncProblem,
    trackerProblems,
    valeBinary,
@@ -344,6 +345,15 @@ assert.match(syncProblem(consumerConfig), /old copy/, 'an old copy is reported')
 assert.match(syncProblem(consumerConfig), /will not replace it/, 'and says why a re-sync is not the fix');
 assert.equal(syncProblem(join(REPO_ROOT, '.vale.ini')), null, 'a config naming no packages is silent');
 process.stdout.write('A missing or out-of-date copy of a vale package is reported\n');
+
+// The refresh is what `vale sync` does not do: it replaces the old copy. A rule that the
+// consumer keeps in the same directory is not from the package and has to survive.
+writeFileSync(join(styles, 'plain-english', 'house.yml'), 'tokens:\n  - ours\n');
+refreshSyncedStyles(consumerConfig);
+
+assert.equal(syncProblem(consumerConfig), null, 'a refreshed copy is current');
+assert.equal(readFileSync(join(styles, 'plain-english', 'house.yml'), 'utf8'), 'tokens:\n  - ours\n', 'and the consumer keeps its own rule');
+process.stdout.write('An old copy of a vale package is refreshed in place\n');
 
 // Every recorded miss, at the severity that would have stopped it.
 //

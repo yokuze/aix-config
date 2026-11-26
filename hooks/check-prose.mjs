@@ -57,6 +57,7 @@ import {
    proseIn,
    proseInJSON,
    punctuationProblems,
+   refreshSyncedStyles,
    REPO_ROOT,
    syncProblem,
    trackerProblems,
@@ -103,9 +104,25 @@ function deny(reason) {
  * A project pointing at a vale package it has not synced, or holding an old copy of one,
  * is the case that matters. vale exits 0 either way, which is indistinguishable from
  * prose that passed. Better to say the check did not happen.
+ *
+ * An old copy is replaced first. Without that, editing a rule in a package switched the
+ * check off in every project that lists the package, until someone synced each one again.
+ * What is left to report is a project that was never synced, or a copy that cannot be
+ * written.
  */
 function standDownIfUnsynced(startDir) {
-   const problem = syncProblem(configFor(startDir));
+   const config = configFor(startDir);
+
+   let problem = syncProblem(config);
+
+   if (problem) {
+      try {
+         refreshSyncedStyles(config);
+      } catch {
+         // The copy is still old, and the report below says which one.
+      }
+      problem = syncProblem(config);
+   }
 
    if (!problem) {
       return;
