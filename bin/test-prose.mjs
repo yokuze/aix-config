@@ -334,7 +334,10 @@ writeFileSync(consumerConfig, `StylesPath = copied\nPackages = ${pkg}\n`);
 
 assert.match(syncProblem(consumerConfig), /not synced/, 'a missing StylesPath is reported');
 
-mkdirSync(join(styles, 'plain-english'), { recursive: true });
+refreshSyncedStyles(consumerConfig);
+
+assert.equal(syncProblem(consumerConfig), null, 'a project that was never synced is synced');
+
 writeFileSync(join(styles, 'plain-english', 'vague.yml'), 'tokens:\n  - robust\n');
 
 assert.equal(syncProblem(consumerConfig), null, 'a current copy is silent');
@@ -344,7 +347,7 @@ writeFileSync(join(pkg, 'styles', 'plain-english', 'vague.yml'), 'tokens:\n  - r
 assert.match(syncProblem(consumerConfig), /old copy/, 'an old copy is reported');
 assert.match(syncProblem(consumerConfig), /will not replace it/, 'and says why a re-sync is not the fix');
 assert.equal(syncProblem(join(REPO_ROOT, '.vale.ini')), null, 'a config naming no packages is silent');
-process.stdout.write('A missing or out-of-date copy of a vale package is reported\n');
+process.stdout.write('A missing copy of a vale package is synced, and an old one is reported\n');
 
 // The refresh is what `vale sync` does not do: it replaces the old copy. A rule that the
 // consumer keeps in the same directory is not from the package and has to survive.

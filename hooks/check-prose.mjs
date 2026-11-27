@@ -105,10 +105,10 @@ function deny(reason) {
  * is the case that matters. vale exits 0 either way, which is indistinguishable from
  * prose that passed. Better to say the check did not happen.
  *
- * An old copy is replaced first. Without that, editing a rule in a package switched the
- * check off in every project that lists the package, until someone synced each one again.
- * What is left to report is a project that was never synced, or a copy that cannot be
- * written.
+ * The copy is brought up to date first: a project that was never synced is synced, and an
+ * old copy is replaced. Without that, editing a rule in a package switched the check off
+ * in every project that lists the package, until someone synced each one again. What is
+ * left to report is a sync that failed, or a copy that cannot be written.
  */
 function standDownIfUnsynced(startDir) {
    const config = configFor(startDir);
